@@ -230,7 +230,6 @@
         .column-title {
             font-weight: bold;
             text-align: center;
-            font-style: italic;
             text-decoration: underline;
             margin-bottom: 12px;
             font-size: 1.15rem;
@@ -250,12 +249,12 @@
             line-height: 1.3;
         }
 
-        /* মার্কস টেবিল ও সিগনেচারের সেফটি মার্জিন ফিক্স */
+        /* মার্কস টেবিল */
         .marks-table {
-            width: 80%;
+            width: 100%;
             border-collapse: collapse;
-            margin-top: auto; /* ফ্লেক্সের মাধ্যমে বাকি উপাদানগুলোর নিচে পুশ করবে */
-            margin-bottom: 25px; /* সিগনেচারের সাথে সেফ ডিসট্যান্স */
+            margin-top: auto;
+            margin-bottom: 10px;
             font-size: 1.05rem;
         }
 
@@ -267,24 +266,6 @@
         }
 
         .marks-table td { height: 28px; }
-
-        /* সিগনেচার সেকশন - বর্ডারের ভেতরে প্রোপারলি লক করা হয়েছে */
-        .signature-section {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            font-size: 1.05rem;
-            margin-bottom: 5px; /* আউটার ডাবল বর্ডার টাচ করা থেকে আটকাবে */
-        }
-
-        .signature-line {
-            border-top: 1px dashed #000;
-            width: 220px;
-            text-align: center;
-            padding-top: 5px;
-            margin-top: 5px;
-        }
 
         /* মোবাইল ফ্রেমওয়ার্ক */
         @media (max-width: 1024px) {
@@ -366,6 +347,10 @@
                     <input type="text" id="inStudentID" oninput="updatePreview()" placeholder="Your Student ID">
                 </div>
                 <div class="form-group">
+                    <label>Group No</label>
+                    <input type="text" id="inGroupNo" oninput="updatePreview()" placeholder="e.g. A(1)">
+                </div>
+                <div class="form-group">
                     <label>Year / Semester</label>
                     <input type="text" id="inYearSem" oninput="updatePreview()" placeholder="e.g. 3/2">
                 </div>
@@ -374,13 +359,13 @@
                     <input type="text" id="inSession" oninput="updatePreview()" placeholder="e.g. 2024-25">
                 </div>
 
-                <!-- সাবমিটেড টু: টিচার ১ সেকশন -->
+                <!-- সাবমিটেড টু সেকশন -->
                 <div class="form-group">
-                    <label>Teacher 1 Name</label>
-                    <input type="text" id="inT1Name" oninput="updatePreview()" placeholder="Name of Teacher 1">
+                    <label>Teacher Name</label>
+                    <input type="text" id="inT1Name" oninput="updatePreview()" placeholder="Name of Teacher">
                 </div>
                 <div class="form-group">
-                    <label>Designation (Teacher 1)</label>
+                    <label>Designation</label>
                     <select id="inT1Desig" onchange="updatePreview()">
                         <option value="">-- Select Designation --</option>
                         <option value="Professor">Professor</option>
@@ -390,44 +375,8 @@
                     </select>
                 </div>
                 <div class="form-group full-width">
-                    <label>Teacher 1 Department</label>
+                    <label>Teacher Department</label>
                     <select id="inT1Dept" onchange="updatePreview()">
-                        <option value="">-- Select Teacher's Department --</option>
-                        <option value="Department of Civil Engineering">Civil Engineering (CE)</option>
-                        <option value="Department of Architecture">Architecture</option>
-                        <option value="Department of Electrical and Electronic Engineering">Electrical and Electronic Engineering (EEE)</option>
-                        <option value="Department of Computer Science and Engineering">Computer Science and Engineering (CSE)</option>
-                        <option value="Department of Mechanical Engineering">Mechanical Engineering (ME)</option>
-                        <option value="Department of Textile Engineering">Textile Engineering (TE)</option>
-                        <option value="Department of Industrial and Production Engineering">Industrial and Production Engineering (IPE)</option>
-                        <option value="Department of Chemical Engineering">Chemical Engineering (ChE)</option>
-                        <option value="Department of Materials and Metallurgical Engineering">Materials and Metallurgical Engineering (MME)</option>
-                        <option value="Department of Food Engineering">Food Engineering (FE)</option>
-                        <option value="Department of Chemistry">Chemistry</option>
-                        <option value="Department of Mathematics">Mathematics</option>
-                        <option value="Department of Physics">Physics</option>
-                        <option value="Department of Humanities and Social Sciences">Humanities and Social Sciences (HSS)</option>
-                    </select>
-                </div>
-
-                <!-- সাবমিটেড টু: টিচার ২ সেকশন (অপশনাল) -->
-                <div class="form-group">
-                    <label>Teacher 2 Name (Optional)</label>
-                    <input type="text" id="inT2Name" oninput="updatePreview()" placeholder="Name of Teacher 2">
-                </div>
-                <div class="form-group">
-                    <label>Designation (Teacher 2)</label>
-                    <select id="inT2Desig" onchange="updatePreview()">
-                        <option value="">-- Select Designation --</option>
-                        <option value="Professor">Professor</option>
-                        <option value="Associate Professor">Associate Professor</option>
-                        <option value="Assistant Professor">Assistant Professor</option>
-                        <option value="Lecturer">Lecturer</option>
-                    </select>
-                </div>
-                <div class="form-group full-width">
-                    <label>Teacher 2 Department</label>
-                    <select id="inT2Dept" onchange="updatePreview()">
                         <option value="">-- Select Teacher's Department --</option>
                         <option value="Department of Civil Engineering">Civil Engineering (CE)</option>
                         <option value="Department of Architecture">Architecture</option>
@@ -464,28 +413,28 @@
             <div class="cover-page" id="captureTarget">
                 <div class="outer-border">
                     
-                    <div class="university-name">Dhaka University of Engineering & Technology, Gazipur</div>
+                    <div class="university-name">Dhaka University of Engineering & Technology, Gazipur-1707</div>
                     
                     <img class="logo-img" src="duet-logo.png" alt="DUET Logo">
                     
                     <div class="dept-name" id="outDeptName">Department of </div>
                     
                     <div class="course-info">
-                        Course Code: <span id="outCourseCode" style="font-style: italic;"></span><br>
-                        Course Title: <span id="outCourseTitle" style="font-style: italic;"></span>
+                        <strong>Course Title:</strong> <span id="outCourseTitle" style="font-style: italic;"></span><br>
+                        <strong>Course Code:</strong> <span id="outCourseCode" style="font-style: italic;"></span>
                     </div>
 
                     <!-- ডেট টেবিল -->
                     <table class="date-table">
                         <tr>
-                            <td rowspan="2" style="font-weight:bold; width:25%;">Date of Allocation</td>
+                            <td rowspan="2" style="font-weight:bold; width:25%;">Date of Allocation:</td>
                             <td style="font-weight:bold; width:8%;">D</td>
                             <td style="font-weight:bold; width:8%;">M</td>
-                            <td style="font-weight:bold; width:12%;">Year</td>
-                            <td rowspan="2" style="font-weight:bold; width:25%;">Date of Submission</td>
+                            <td style="font-weight:bold; width:12%;">Y</td>
+                            <td rowspan="2" style="font-weight:bold; width:25%;">Date of Submission:</td>
                             <td style="font-weight:bold; width:8%;">D</td>
                             <td style="font-weight:bold; width:8%;">M</td>
-                            <td style="font-weight:bold; width:12%;">Year</td>
+                            <td style="font-weight:bold; width:12%;">Y</td>
                         </tr>
                         <tr>
                             <td>&nbsp;</td>
@@ -499,8 +448,8 @@
 
                     <!-- ডাইনামিক এক্সপেরিমেন্ট/এসে ইনফো সেকশন -->
                     <div class="experiment-info">
-                        <div><strong id="lblOutNo">Experiment No.:</strong> <span id="outExpNo" style="font-weight: normal;"></span></div>
-                        <div><strong id="lblOutTitle">Name of the Experiment:</strong> <span id="outExpName" style="font-weight: normal;"></span></div>
+                        <div><strong id="lblOutNo">Experiment No :</strong> <span id="outExpNo" style="font-weight: normal;"></span></div>
+                        <div style="text-align:center;"><strong id="lblOutTitle">Name of the Experiment:</strong> <span id="outExpName" style="font-weight: normal;"></span></div>
                     </div>
 
                     <!-- সাবমিশন গ্রিড লেআউট -->
@@ -511,6 +460,7 @@
                                 <strong>Name:</strong> <span id="outStudentName"></span><br>
                                 <strong>Department:</strong> <span id="outStudentDept"></span><br>
                                 <strong>Student ID:</strong> <span id="outStudentID"></span><br>
+                                <strong>Group No:</strong> <span id="outGroupNo"></span><br>
                                 <strong>Year/Semester:</strong> <span id="outYearSem"></span><br>
                                 <strong>Session:</strong> <span id="outSession"></span>
                             </div>
@@ -518,17 +468,10 @@
                         <div class="submit-column">
                             <div class="column-title">Submitted to</div>
                             <div class="submit-details">
-                                <!-- শিক্ষক ১ ব্লক -->
                                 <div id="teacher1Block" style="display:none; margin-bottom:12px;">
-                                    <strong>i. </strong><span id="outT1Name" class="teacher-title"></span>
+                                    <span id="outT1Name" class="teacher-title"></span>
                                     <span id="outT1Desig" class="teacher-meta"></span>
                                     <span id="outT1Dept" class="teacher-meta"></span>
-                                </div>
-                                <!-- শিক্ষক ২ ব্লক -->
-                                <div id="teacher2Block" style="display:none;">
-                                    <strong>ii. </strong><span id="outT2Name" class="teacher-title"></span>
-                                    <span id="outT2Desig" class="teacher-meta"></span>
-                                    <span id="outT2Dept" class="teacher-meta"></span>
                                 </div>
                             </div>
                         </div>
@@ -545,12 +488,6 @@
                             <td></td>
                         </tr>
                     </table>
-
-                    <!-- সিগনেচার এরিয়া (বর্ডারের সেফ জোনে ফিক্সড) -->
-                    <div class="signature-section">
-                        <div class="signature-line">Signature of Teacher</div>
-                    </div>
-
                 </div>
             </div>
         </div>
@@ -562,12 +499,12 @@
             if(pageType === "Essay") {
                 document.getElementById('lblNo').innerText = "Essay No.";
                 document.getElementById('lblTitle').innerText = "Essay Name";
-                document.getElementById('lblOutNo').innerText = "Essay No.:";
+                document.getElementById('lblOutNo').innerText = "Essay No :";
                 document.getElementById('lblOutTitle').innerText = "Essay Name:";
             } else {
                 document.getElementById('lblNo').innerText = "Experiment No.";
                 document.getElementById('lblTitle').innerText = "Name of the Experiment";
-                document.getElementById('lblOutNo').innerText = "Experiment No.:";
+                document.getElementById('lblOutNo').innerText = "Experiment No :";
                 document.getElementById('lblOutTitle').innerText = "Name of the Experiment:";
             }
 
@@ -585,6 +522,7 @@
 
             document.getElementById('outStudentName').innerText = document.getElementById('inStudentName').value;
             document.getElementById('outStudentID').innerText = document.getElementById('inStudentID').value;
+            document.getElementById('outGroupNo').innerText = document.getElementById('inGroupNo').value;
             document.getElementById('outYearSem').innerText = document.getElementById('inYearSem').value;
             document.getElementById('outSession').innerText = document.getElementById('inSession').value;
             
@@ -594,22 +532,10 @@
             if(t1Name || t1Desig || t1Dept) {
                 document.getElementById('teacher1Block').style.display = "block";
                 document.getElementById('outT1Name').innerText = t1Name;
-                document.getElementById('outT1Desig').innerText = t1Desig;
-                document.getElementById('outT1Dept').innerText = t1Dept ? t1Dept + ", DUET" : "";
+                document.getElementById('outT1Desig').innerText = t1Desig ? t1Desig + "," : "";
+                document.getElementById('outT1Dept').innerText = t1Dept ? t1Dept + ", DUET, Gazipur" : "";
             } else {
                 document.getElementById('teacher1Block').style.display = "none";
-            }
-
-            const t2Name = document.getElementById('inT2Name').value;
-            const t2Desig = document.getElementById('inT2Desig').value;
-            const t2Dept = document.getElementById('inT2Dept').value;
-            if(t2Name || t2Desig || t2Dept) {
-                document.getElementById('teacher2Block').style.display = "block";
-                document.getElementById('outT2Name').innerText = t2Name;
-                document.getElementById('outT2Desig').innerText = t2Desig;
-                document.getElementById('outT2Dept').innerText = t2Dept ? t2Dept + ", DUET" : "";
-            } else {
-                document.getElementById('teacher2Block').style.display = "none";
             }
         }
 
